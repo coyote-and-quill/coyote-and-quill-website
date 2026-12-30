@@ -3,13 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
   title="Contact — Coyote & Quill"
-  description="Start a conversation with Coyote & Quill. We work with a small number of clients at a time."
+  description="Send Coyote & Quill the name of your product and the question a hospital has asked about your AI, or that you expect."
 >
   <div class="page-hero">
     <div class="container">
-      <p class="label">Contact</p>
-      <h1>Start a conversation.</h1>
-      <p>We work with a small number of clients at a time. If the fit looks right, the conversation is worth having.</p>
+      <h1>What has a hospital asked you?</h1>
+      <p>Send me the name of your product and the question a hospital has asked, or that you expect.</p>
     </div>
   </div>
 
@@ -17,36 +16,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container">
       <div class="contact-grid">
 
-        <div>
-          <p class="label" style="margin-bottom: 16px;">What to expect</p>
-          <p>There's no sales funnel here. You send a message, we read it, and if there's a fit we schedule a direct conversation — no intermediaries, no intake forms, no 48-hour response windows.</p>
-          <p>A good first message tells us: what you're trying to accomplish, where you're stuck, and what you've already tried. We'll take it from there.</p>
-
-          <div style="margin-top: 40px;">
-            <p class="label" style="margin-bottom: 16px;">Good fits</p>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px;">
-              <li style="display: flex; gap: 10px;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0;">→</span>
-                <span>Mid-market organizations navigating AI adoption without a clear strategy</span>
-              </li>
-              <li style="display: flex; gap: 10px;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0;">→</span>
-                <span>Founders building in healthcare, defense-adjacent, or regulated industries</span>
-              </li>
-              <li style="display: flex; gap: 10px;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0;">→</span>
-                <span>Teams that want to build with AI themselves — not just buy another tool</span>
-              </li>
-              <li style="display: flex; gap: 10px;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0;">→</span>
-                <span>DoD contractors and defense-adjacent companies with AI adoption requirements</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="highlight-box" style="margin-top: 40px;">
-            <p>Coyote &amp; Quill does not discount below the floor that maintains quality of delivery. If budget is a constraint, say so upfront — we'd rather have that conversation early.</p>
-          </div>
+        <div class="stack measure">
+          <h2>What happens next</h2>
+          <p>I read these messages myself. If it looks like a fit, we set up a call.</p>
+          <h3>A good fit</h3>
+          <ul class="fit-list">
+            <li>Your healthcare software uses AI and is not an FDA-regulated device</li>
+            <li>A hospital has asked how your AI was tested, or you expect one to</li>
+            <li>You’re a health startup still planning where to use AI</li>
+          </ul>
+          <h3>Prefer email?</h3>
+          <p><a href="mailto:glenl@coyoteandquill.com">glenl@coyoteandquill.com</a></p>
         </div>
 
         <div>
@@ -55,42 +35,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
             <input type="hidden" name="_subject" value="New inquiry — coyoteandquill.com" />
             <div class="form-group">
-              <label for="name">Full Name</label>
-              <input type="text" id="name" name="name" placeholder="Your name" required />
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required />
             </div>
             <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required />
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
             </div>
             <div class="form-group">
-              <label for="organization">Organization</label>
-              <input type="text" id="organization" name="organization" placeholder="Company or firm name" />
+              <label for="organization">Company</label>
+              <input type="text" id="organization" name="organization" />
             </div>
             <div class="form-group">
-              <label for="service">Area of Interest</label>
+              <label for="service">What do you need?</label>
               <select id="service" name="service">
-                <option value="" disabled selected>Select a service line</option>
-                <option value="ai-adoption">AI Implementation Strategy</option>
-                <option value="vibe-coding">Vibe Coding Engagement</option>
-                <option value="app-dev">Standardize & Govern</option>
-                <option value="tracewell">TraceWell — Product Inquiry</option>
-                <option value="other">Other / Not sure yet</option>
+                <option value="validation-file">A validation file for a current release</option>
+                <option value="planning">Help planning AI in a product we’re still building</option>
+                <option value="other">Something else</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="message">What are you trying to accomplish?</label>
-              <textarea id="message" name="message" placeholder="Tell us what you're working on, where you're stuck, and what you've already tried." required></textarea>
+              <label for="message">Your product, and the question a hospital has asked or that you expect</label>
+              <textarea id="message" name="message" required></textarea>
             </div>
             <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-              Send Message
+              Send message
             </button>
             <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
 
-          <p style="margin-top: 20px; font-size: 0.8rem; color: var(--slate-grey); text-align: center;">
-            Prefer direct email?
-            <a href="mailto:hello@coyoteandquill.com" style="color: var(--ice-blue);">hello@coyoteandquill.com</a>
-          </p>
         </div>
 
       </div>
@@ -114,19 +87,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   label {
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--slate-grey);
+    color: var(--heading);
+  }
+
+  .fit-list {
+    padding-left: 20px;
+  }
+
+  .fit-list li + li {
+    margin-top: 10px;
   }
 
   input, textarea, select {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(74,96,128,0.3);
+    background: var(--page);
+    border: 1px solid var(--field-line);
     border-radius: 2px;
     padding: 12px 16px;
-    color: var(--ice-blue);
+    color: var(--text);
     font-family: var(--font-body);
     font-size: 1rem;
     width: 100%;
@@ -134,13 +113,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     outline: none;
   }
 
-  input::placeholder, textarea::placeholder {
-    color: var(--slate-grey);
-  }
-
   input:focus, textarea:focus, select:focus {
-    border-color: var(--ice-blue);
-    box-shadow: 0 0 0 3px rgba(138, 170, 200, 0.35);
+    border-color: var(--heading);
+    box-shadow: 0 0 0 3px rgba(27, 58, 107, 0.2);
   }
 
   textarea {
@@ -149,7 +124,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   select option {
-    background: var(--night-field);
+    background: var(--page);
   }
 
   .form-status {
@@ -165,13 +140,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .form-status.success {
-    color: var(--ice-blue);
-    border-left-color: var(--ice-blue);
+    color: var(--text);
+    border-left-color: var(--text);
   }
 
   .form-status.error {
-    color: var(--coyote-orange);
-    border-left-color: var(--coyote-orange);
+    color: var(--accent-text);
+    border-left-color: var(--accent-text);
   }
 
   @media (max-width: 768px) {

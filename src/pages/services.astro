@@ -3,257 +3,181 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const origin = (Astro.site ?? new URL('https://coyoteandquill.com')).origin;
 
-const services = [
-  {
-    name: 'AI Implementation Strategy',
-    url: `${origin}/services#implementation`,
-    description:
-      'A fixed-fee Capabilities-Based Assessment that answers honestly whether you need AI, a DOTMLPF-P readiness assessment, and full AI adoption and integration.',
-  },
-  {
-    name: 'Vibe Coding Engagement',
-    url: `${origin}/services#vibe-coding`,
-    description:
-      'A five-day engagement where your team ships a real, deployed internal tool with AI and installs the SMEAC briefing doctrine to keep building.',
-  },
-  {
-    name: 'Standardize & Govern',
-    url: `${origin}/services#app-dev`,
-    description:
-      'The shared skills, harnesses, and doctrine that standardize how your whole team builds — turning a scatter of one-off tools into one governed capability, plus the compliance-critical custom builds you don\'t have the capacity for.',
-  },
-];
-
-const serviceSchemas = services.map((s) => ({
+const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: s.name,
-  serviceType: s.name,
-  url: s.url,
-  description: s.description,
+  name: 'Validation file for healthcare AI',
+  serviceType: 'Healthcare AI validation',
+  url: `${origin}/services`,
+  description:
+    'A signed validation file for your current release, in four weeks, and a team that has been shown how to produce the next one.',
   provider: { '@id': `${origin}/#org` },
   areaServed: 'US',
-}));
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Do I even need AI — and where do I start?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Coyote & Quill starts with a fixed-fee Capabilities-Based Assessment (CBA) that answers honestly whether AI is the right tool for the problem in front of you. If it is, the DOTMLPF-P Readiness Assessment tells you whether you are ready and exactly what to build — then we help your people build and own it.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How do I empower those closest to the problem to fix it?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'The five-day Vibe Coding Engagement puts the people closest to the problem in the room with AI and has them ship a real, deployed internal tool — then installs SMEAC, a briefing doctrine that lets technical and non-technical people direct AI to production-quality work after the engagement ends.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How do I keep this from becoming a mess of one-off tools?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Standardize & Govern builds the shared skills, harnesses, and doctrine that make every AI tool your team ships consistent and governed — and when you lack the capacity to build a production- or compliance-grade system yourself, we build that too (React, Next.js, Supabase; HIPAA and FDA 21 CFR Part 11 where it counts).',
-      },
-    },
-  ],
+  offers: { '@type': 'Offer', price: '7500', priceCurrency: 'USD' },
 };
+
+const weeks = [
+  { name: 'Map', text: 'We agree which release the file covers, what hospitals are likely to ask for, and what you already have.' },
+  { name: 'Plan', text: 'We decide what still needs to be shown, how to show it, and who does each part.' },
+  { name: 'Evidence', text: 'Your team and I carry out the plan and collect the results.' },
+  { name: 'File and hand-off', text: 'I finish the file, sign it and hand it to you. Then I walk your team through producing the next one.' },
+];
 ---
 <BaseLayout
-  title="Services — Coyote & Quill"
-  description="The hardest part of AI isn't the technology — it's knowing where to start. AI implementation strategy, a 5-day vibe coding engagement, and the skills and harnesses that standardize and govern it."
-  jsonLd={[...serviceSchemas, faqSchema]}
+  title="Validation for healthcare AI — Coyote & Quill"
+  description="A signed validation file for your healthcare AI, in four weeks, for a fixed $7,500. A written record that helps you answer when a hospital asks how your AI was tested."
+  jsonLd={serviceSchema}
 >
   <div class="page-hero">
     <div class="container">
-      <p class="label">Services</p>
-      <h1>The hardest part of AI isn't the technology.<br />It's knowing where to start.</h1>
-      <p>Most leaders are told AI will change everything — and handed no way to judge whether it changes anything for <em>their</em> business. Coyote &amp; Quill starts with the question every vendor skips: do you actually need AI for the problem in front of you? If the answer is no, we'll say so — that's the most valuable answer you can get. If it's yes, we tell you whether you're ready and exactly what to build — then we teach your people to build and govern it themselves.</p>
+      <h1>A signed validation file for your healthcare AI, in four weeks</h1>
+      <p>Hospitals are being advised to ask software companies to show that their AI has been tested for the job it does. A validation file is a written record that helps you answer.</p>
+      <a href="mailto:glenl@coyoteandquill.com" class="btn btn-primary">Email me about your product</a>
     </div>
   </div>
 
-  <section id="implementation">
+  <section>
     <div class="container">
-      <div class="grid-2">
-        <div>
-          <p class="label">Service 01</p>
-          <h2>AI Implementation Strategy</h2>
-          <div class="divider"></div>
-          <p class="service-question">"Do I even need AI — and where do I start?"</p>
-          <p>You keep hearing AI is essential. No one can tell you whether that's true for <em>your</em> process — or where it would even fit. Buy the wrong tool and you've spent the budget proving a point you could have tested for a fraction of the cost.</p>
-          <p>We start with a <strong>Capabilities-Based Assessment (CBA)</strong> — a fast, fixed-fee diagnostic adapted from the military's own readiness model. It answers one question honestly: <em>is AI the right tool for this problem?</em> Sometimes it isn't — and knowing that before you spend is worth more than any deployment. If AI is the right call, the <strong>DOTMLPF-P Readiness Assessment</strong> tells you whether your organization is ready and exactly what to build. Not a score — a work order. Then we execute it with you: integration architecture, change management, and the training that makes it stick — so your team carries it forward, not us.</p>
-          <p class="service-note">The CBA is the cheapest, fastest way to find out you <em>don't</em> need to spend $75,000. We'd rather tell you that and earn the next engagement than sell you a deployment you'll regret.</p>
+      <div class="grid-3">
+        <div class="card fact">
+          <h2>Four weeks</h2>
+          <p>One release of your product, start to finish</p>
         </div>
-        <div>
-          <div class="card">
-            <h3 style="margin-bottom: 6px;">The path</h3>
-            <p style="font-size: 0.85rem; color: var(--ice-blue); margin-bottom: 20px;">Start anywhere. Climb as the case is proven.</p>
-            <div class="stage">
-              <p class="stage-name">CBA — Capabilities-Based Assessment</p>
-              <p class="stage-q">"Do you actually need AI here?"</p>
-              <p class="stage-price">$2,500 – $5,000 · fixed fee</p>
-            </div>
-            <div class="stage">
-              <p class="stage-name">DOTMLPF-P Readiness Assessment</p>
-              <p class="stage-q">"Are you ready — and what do you build?"</p>
-              <p class="stage-price">$5,000 – $15,000</p>
-            </div>
-            <div class="stage">
-              <p class="stage-name">Full AI Adoption &amp; Integration</p>
-              <p class="stage-q">"Build it together — and own it after we leave."</p>
-              <p class="stage-price">$15,000 – $75,000</p>
-            </div>
-          </div>
+        <div class="card fact">
+          <h2>$7,500, fixed</h2>
+          <p>For the four-week engagement</p>
+        </div>
+        <div class="card fact">
+          <h2>Who it’s for</h2>
+          <p>Companies whose healthcare software uses AI and is not an FDA-regulated device</p>
         </div>
       </div>
     </div>
   </section>
 
-  <hr style="border: none; border-top: 1px solid rgba(74,96,128,0.2);" />
+  <section class="ruled">
+    <div class="container stack">
+      <h2>Why a hospital might ask you for this</h2>
+      <p class="measure">The advice comes from two voluntary guides: the Health Sector Coordinating Council’s <a href="https://healthsectorcouncil.org/ai-cyber-thirdparty/">third-party AI risk guide</a> (April 2026), and the Joint Commission and Coalition for Health AI <a href="https://digitalassets.jointcommission.org/api/public/content/dcfcf4f1a0cc45cdb526b3cb034c68c2">guidance on responsible AI use</a> (September 2025).</p>
+    </div>
+  </section>
 
-  <section id="vibe-coding">
-    <div class="container">
-      <div class="grid-2">
-        <div>
-          <p class="label">Service 02</p>
-          <h2>Vibe Coding Engagement</h2>
-          <div class="divider"></div>
-          <p class="service-question">"How do I empower those closest to the problem to fix it?"</p>
-          <p>You have the ideas and the backlog. Building them means hiring developers or waiting months you don't have. AI collapsed that distance — and most teams haven't caught up to what that means.</p>
-          <p>In <strong>five days</strong>, your team ships a real, deployed internal tool — and installs <strong>SMEAC</strong>, a briefing doctrine that lets technical and non-technical people direct AI to production-quality work long after we leave. Not a course. Not a sandbox demo. A tool they keep, and the discipline to build the next one.</p>
-          <p class="service-note"><strong>The proof:</strong> Glen built TraceWell — a healthcare SaaS — this way, as a non-technical founder. The front-end developer he worked with was impressed enough to say so more than once — and to ask to sit down and understand how it was done.</p>
+  <section class="ruled">
+    <div class="container stack">
+      <h2>What you get</h2>
+      <p class="measure lead">A signed validation file for your current release, and a team that has been shown how to produce the next one.</p>
+      <p class="measure">I don’t build or train AI models. I test whether yours does the job it’s meant to do, in the conditions where it’s meant to work. That means two questions:</p>
+      <div class="grid-2 grid-even">
+        <div class="card">
+          <h3>Is it accurate?</h3>
+          <p>How often is the response correct?</p>
         </div>
-        <div>
-          <div class="card">
-            <h3 style="margin-bottom: 20px;">What you leave with</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
-              <li style="display: flex; gap: 12px; align-items: flex-start;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0; margin-top: 2px;">→</span>
-                <span>A real, deployed internal tool — built by your team, in five days</span>
-              </li>
-              <li style="display: flex; gap: 12px; align-items: flex-start;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0; margin-top: 2px;">→</span>
-                <span>SMEAC — a briefing doctrine for directing AI to production-quality work</span>
-              </li>
-              <li style="display: flex; gap: 12px; align-items: flex-start;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0; margin-top: 2px;">→</span>
-                <span>The discipline to build the next one without us</span>
-              </li>
-              <li style="display: flex; gap: 12px; align-items: flex-start;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0; margin-top: 2px;">→</span>
-                <span>Technical and non-technical people, both able to ship</span>
-              </li>
-            </ul>
-          </div>
-          <div class="card" style="margin-top: 16px;">
-            <p class="label" style="margin-bottom: 4px;">Format</p>
-            <p style="font-size: 1.1rem; color: var(--off-white); font-family: var(--font-display);">5-day engagement · on-site or remote</p>
-            <p style="font-size: 0.8rem; color: var(--slate-grey); margin: 0 0 16px;">$6,000 – $10,000</p>
-          </div>
+        <div class="card">
+          <h3>Is it consistent?</h3>
+          <p>Does it stay accurate when the test is repeated, when conditions change, and over time?</p>
+        </div>
+      </div>
+      <p class="measure">The file records how each was tested and what the results showed. It also gives you a baseline. The guidance recommends testing again when the AI changes, and I show your team how to test each change against that baseline.</p>
+      <div class="card limits">
+        <h3>What the file is, and isn’t</h3>
+        <p class="measure">I sign the file as my report and recommendations. It is not a certification, a legal opinion, or a security or privacy review, and it does not promise that a hospital will approve your product. You decide how to use it, and you are responsible for that use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="container stack">
+      <h2>How the four weeks run</h2>
+      <ol class="grid-4 weeks">
+        {weeks.map((week, i) => (
+          <li class="card">
+            <p class="week-number">Week {i + 1}</p>
+            <h3>{week.name}</h3>
+            <p>{week.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="container">
+      <div class="signer">
+        <img src="/glen-lewis.jpg" alt="Glen Lewis" width="600" height="800" loading="lazy" />
+        <div class="stack measure">
+          <h2>Who signs it</h2>
+          <p>I’m Glen Lewis. I’ve managed technical projects and programs since 2017. A key part of my job has been to take complex regulations apart, turn them into requirements a team can build to, and keep records that show what was tested.</p>
+          <p>From 2022 to 2026 I did that for software that helps clinicians make decisions about patient care. I helped work out what FDA’s electronic records rule, 21 CFR Part 11, required of it, and led validation and user testing for an update to its clinical rules. I also set the controls for using AI in building it: who had access, how output was checked, and what was recorded.</p>
+          <p>I learned the habit as a Marine officer at U.S. Central Command, where the law decided what I could spend money on.</p>
+          <p>A validation file takes the same discipline: set out what must be shown, test it, and report what the evidence does and doesn’t show.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <hr style="border: none; border-top: 1px solid rgba(74,96,128,0.2);" />
-
-  <section id="app-dev">
+  <section class="ruled quiet">
     <div class="container">
-      <div class="grid-2">
-        <div>
-          <p class="label">Service 03</p>
-          <h2>Standardize &amp; Govern</h2>
-          <div class="divider"></div>
-          <p class="service-question">"How do I keep this from becoming a mess of one-off tools?"</p>
-          <p>Empower a whole team to build and you get power — and, without a shared standard, sprawl: a hundred one-off tools no one can trust, secure, or maintain. Enthusiasm becomes risk.</p>
-          <p>We build the shared <strong>skills, harnesses, and doctrine</strong> that standardize how your whole team builds — so a scatter of one-off fixes becomes one consistent, governed capability. And when you need a production- or compliance-grade system your team shouldn't hand-build, we build that too: React, Next.js, Supabase; HIPAA and FDA 21 CFR Part 11 where it counts.</p>
-          <p class="service-note"><strong>The proof:</strong> TraceWell and Fathom — the firm's own products — are the demonstration that we build the hard ones to last.</p>
-        </div>
-        <div>
-          <div class="card">
-            <h3 style="margin-bottom: 20px;">What we build</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
-              <li style="display: flex; gap: 12px; align-items: flex-start;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0; margin-top: 2px;">→</span>
-                <span>Shared skills &amp; harnesses — the standard way your team builds</span>
-              </li>
-              <li style="display: flex; gap: 12px; align-items: flex-start;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0; margin-top: 2px;">→</span>
-                <span>Doctrine and guardrails, encoded — governance that runs itself</span>
-              </li>
-              <li style="display: flex; gap: 12px; align-items: flex-start;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0; margin-top: 2px;">→</span>
-                <span>Compliance-grade custom builds — HIPAA, FDA 21 CFR Part 11</span>
-              </li>
-              <li style="display: flex; gap: 12px; align-items: flex-start;">
-                <span style="color: var(--coyote-orange); flex-shrink: 0; margin-top: 2px;">→</span>
-                <span>MCP server architecture and AI workflow integration</span>
-              </li>
-            </ul>
-          </div>
-          <div class="card" style="margin-top: 16px;">
-            <p class="label" style="margin-bottom: 4px;">Engagement range</p>
-            <p style="font-size: 1.1rem; color: var(--off-white); font-family: var(--font-display);">$10,000 – $50,000+</p>
-            <p style="font-size: 0.8rem; color: var(--slate-grey); margin: 0;">By complexity and timeline</p>
-          </div>
-        </div>
-      </div>
+      <h2 class="quiet-heading">Still building?</h2>
+      <p class="measure">I help health startups plan where they use AI, what hospitals are likely to ask for, and what to record from day one. When a hospital asks for evidence, you’re ready to build the validation file.</p>
     </div>
   </section>
 
-  <section style="text-align: center;">
-    <div class="container">
-      <p class="label" style="margin-bottom: 16px;">Get Started</p>
-      <h2 style="max-width: 540px; margin: 0 auto 24px;">Not sure which question is yours? Start with the cheapest answer.</h2>
-      <p style="max-width: 460px; margin: 0 auto 40px; color: var(--slate-grey);">The CBA tells you whether you need any of this — for a fraction of what guessing wrong costs. Tell us the problem in front of you.</p>
-      <a href="/contact" class="btn btn-primary">Start a Conversation</a>
+  <section class="band">
+    <div class="container stack">
+      <h2>What has a hospital asked you?</h2>
+      <p class="measure">Email me the name of your product and the question a hospital has asked, or that you expect.</p>
+      <a href="mailto:glenl@coyoteandquill.com" class="btn btn-primary">Email me about your product</a>
+      <p>Glen Lewis, Coyote &amp; Quill<br /><a href="mailto:glenl@coyoteandquill.com">glenl@coyoteandquill.com</a></p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .service-question {
-    font-family: var(--font-display);
-    font-style: italic;
+  .fact h2 {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+  .limits {
+    border-style: dashed;
+  }
+  .weeks {
+    list-style: none;
+  }
+  .weeks h3 {
     font-size: 1.25rem;
-    color: var(--off-white);
-    margin-bottom: 16px;
   }
-  .service-note {
-    color: var(--ice-blue);
-  }
-  .stage {
-    padding: 14px 0;
-    border-top: 1px solid rgba(74, 96, 128, 0.2);
-  }
-  .stage:first-of-type {
-    border-top: none;
-    padding-top: 0;
-  }
-  .stage-name {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--off-white);
-    margin-bottom: 2px;
-  }
-  .stage-q {
-    color: var(--ice-blue);
-    font-size: 0.85rem;
-    margin-bottom: 4px;
-  }
-  .stage-price {
-    color: var(--off-white);
-    font-size: 0.85rem;
+  .week-number {
+    font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.03em;
-    margin: 0;
+    color: var(--accent-text);
+    margin-bottom: 8px;
+  }
+  .signer {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .signer img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+  }
+  .quiet {
+    padding: 48px 0;
+  }
+  .quiet-heading {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 768px) {
+    .signer {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .signer img {
+      max-width: 220px;
+    }
   }
 </style>
