@@ -17,7 +17,7 @@ const formatDate = (date: Date) =>
     <div class="container">
       <p class="label">Dispatches</p>
       <h1>Long-form from<br />the field.</h1>
-      <p>Considered pieces, roughly twice a month. Where Field Notes are the observation, Dispatches are the argument worked all the way through.</p>
+      <p>Where Field Notes are the observation, Dispatches are the argument worked all the way through.</p>
     </div>
   </div>
 
@@ -58,10 +58,10 @@ const formatDate = (date: Date) =>
     margin: 0;
   }
   .dispatch-item {
-    border-bottom: 1px solid rgba(74, 96, 128, 0.2);
+    border-bottom: 1px solid var(--line);
   }
   .dispatch-item:first-child {
-    border-top: 1px solid rgba(74, 96, 128, 0.2);
+    border-top: 1px solid var(--line);
   }
   .dispatch-item a {
     display: block;
@@ -77,7 +77,7 @@ const formatDate = (date: Date) =>
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--coyote-orange);
+    color: var(--accent-text);
     margin-bottom: 12px;
   }
   .dispatch-item h2 {
@@ -86,10 +86,10 @@ const formatDate = (date: Date) =>
     transition: color 0.2s ease;
   }
   .dispatch-item a:hover h2 {
-    color: var(--coyote-orange);
+    color: var(--accent-text);
   }
   .dispatch-subtitle {
-    color: var(--ice-blue);
+    color: var(--text);
     font-style: italic;
     margin-bottom: 12px;
   }
@@ -98,6 +98,6 @@ const formatDate = (date: Date) =>
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--slate-grey);
+    color: var(--muted);
   }
 </style>

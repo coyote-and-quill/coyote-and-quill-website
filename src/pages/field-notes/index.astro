@@ -10,13 +10,13 @@ const formatDate = (date: Date) =>
 ---
 <BaseLayout
   title="Field Notes — Coyote & Quill"
-  description="Observations from the operational edge. Coyote & Quill on AI adoption, vibe coding, and the discipline of building."
+  description="Short pieces from Coyote & Quill on the work, the patterns, and the things worth saying."
 >
   <div class="page-hero">
     <div class="container">
       <p class="label">Field Notes</p>
       <h1>Observations from<br />the operational edge.</h1>
-      <p>Posted Monday, Wednesday, and Friday. The work, the patterns, and the things worth saying.</p>
+      <p>The work, the patterns, and the things worth saying.</p>
     </div>
   </div>
 
@@ -55,10 +55,10 @@ const formatDate = (date: Date) =>
     margin: 0;
   }
   .field-note-item {
-    border-bottom: 1px solid rgba(74, 96, 128, 0.2);
+    border-bottom: 1px solid var(--line);
   }
   .field-note-item:first-child {
-    border-top: 1px solid rgba(74, 96, 128, 0.2);
+    border-top: 1px solid var(--line);
   }
   .field-note-item a {
     display: block;
@@ -74,7 +74,7 @@ const formatDate = (date: Date) =>
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--coyote-orange);
+    color: var(--accent-text);
     margin-bottom: 12px;
   }
   .field-note-item h2 {
@@ -83,10 +83,10 @@ const formatDate = (date: Date) =>
     transition: color 0.2s ease;
   }
   .field-note-item a:hover h2 {
-    color: var(--coyote-orange);
+    color: var(--accent-text);
   }
   .field-note-item p {
-    color: var(--ice-blue);
+    color: var(--text);
     margin-bottom: 12px;
   }
   .field-note-cta {
@@ -94,6 +94,6 @@ const formatDate = (date: Date) =>
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--slate-grey);
+    color: var(--muted);
   }
 </style>

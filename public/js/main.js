@@ -45,7 +45,7 @@
   const contactForm = document.getElementById('contact-form');
   if (contactForm) {
     const status = document.getElementById('form-status');
-    const MAILTO = 'hello@coyoteandquill.com';
+    const MAILTO = 'glenl@coyoteandquill.com';
 
     function setStatus(message, kind) {
       if (!status) return;
@@ -71,7 +71,7 @@
         if (res.ok) {
           contactForm.reset();
           btn.textContent = 'Message Sent';
-          setStatus('Thanks — your message is in. We read every one and will reply if there’s a fit.', 'success');
+          setStatus('Thanks — your message is in. If it looks like a fit, I’ll reply to set up a call.', 'success');
           setTimeout(function () {
             btn.textContent = original;
             btn.disabled = false;
@@ -101,7 +101,7 @@
   if (nav) {
     window.addEventListener('scroll', function () {
       if (window.scrollY > 16) {
-        nav.style.boxShadow = '0 2px 24px rgba(0,0,0,0.4)';
+        nav.style.boxShadow = '0 2px 16px rgba(27,31,40,0.12)';
       } else {
         nav.style.boxShadow = 'none';
       }

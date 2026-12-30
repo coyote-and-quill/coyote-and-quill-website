@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/tracewell", "destination": "/services", "permanent": true },
+    { "source": "/readiness-self-audit.html", "destination": "/services", "permanent": true },
+    { "source": "/case-studies", "destination": "/services", "permanent": false },
+    { "source": "/case-studies/:path*", "destination": "/services", "permanent": false }
+  ]
+}

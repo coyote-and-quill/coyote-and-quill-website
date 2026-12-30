@@ -29,16 +29,14 @@ const orgGraph = {
       logo: `${origin}/apple-touch-icon.png`,
       image: `${origin}/og-default.png`,
       description:
-        'AI implementation strategy, vibe coding engagements, and the skills and harnesses that standardize and govern how teams build — for leaders in healthcare, defense-adjacent, and regulated industries.',
+        'Coyote & Quill tests healthcare AI for the job it’s meant to do, and gives software companies a signed validation file in four weeks.',
       slogan: 'Observe. Assess. Advise.',
       areaServed: 'US',
       founder: { '@id': `${origin}/#glen` },
       knowsAbout: [
-        'AI implementation strategy',
-        'AI readiness assessment',
-        'custom software development',
-        'HIPAA compliance',
-        'vibe coding',
+        'healthcare AI validation',
+        'software validation',
+        'FDA 21 CFR Part 11',
       ],
       hasCredential: {
         '@type': 'EducationalOccupationalCredential',
@@ -58,14 +56,12 @@ const orgGraph = {
       jobTitle: 'Founder',
       worksFor: { '@id': `${origin}/#org` },
       description:
-        'Retired U.S. Marine Corps Lieutenant Colonel and AH-1W Cobra pilot, TTECG Coyote, and AI adoption practitioner.',
+        'Tests healthcare AI and signs the validation file. Retired U.S. Marine Corps Lieutenant Colonel and AH-1W Cobra pilot.',
       image: `${origin}/glen-lewis.jpg`,
       knowsAbout: [
-        'AI adoption',
-        'AI strategy',
-        'custom application development',
-        'healthcare compliance',
-        'vibe coding',
+        'healthcare AI validation',
+        'software validation',
+        'FDA 21 CFR Part 11',
       ],
     },
     {
@@ -95,7 +91,7 @@ const pageSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#1B1F28" />
+  <meta name="theme-color" content="#FFFFFF" />
 
   <!-- Open Graph -->
   <meta property="og:type" content={ogType} />
@@ -133,7 +129,7 @@ const pageSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         {/* Wordmark-led nav by design — a seal-derived disc mark reads as a muddy blob at this scale (see #25). */}
         <div class="nav-logo-text">
           <span class="nav-logo-name">Coyote &amp; Quill</span>
-          <span class="nav-logo-descriptor">Advisory · Strategy · Build</span>
+          <span class="nav-logo-descriptor">Validation for health AI</span>
         </div>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">
@@ -142,8 +138,6 @@ const pageSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <ul class="nav-links" role="list">
         <li><a href="/about">About</a></li>
         <li><a href="/services">Services</a></li>
-        <li><a href="/tracewell">TraceWell</a></li>
-        <li><a href="/case-studies">Case Studies</a></li>
         <li><a href="/field-notes">Field Notes</a></li>
         <li><a href="/dispatches">Dispatches</a></li>
         <li><a href="/contact" class="nav-cta">Contact</a></li>

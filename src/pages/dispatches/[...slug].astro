@@ -84,12 +84,12 @@ const blogPostingSchema = {
     font-family: var(--font-display);
     font-style: italic;
     font-size: clamp(1.1rem, 2vw, 1.35rem);
-    color: var(--ice-blue);
+    color: var(--text);
     margin-bottom: 16px;
   }
   .dispatch-meta {
     font-size: 0.85rem;
-    color: var(--slate-grey);
+    color: var(--muted);
   }
   .dispatch-body :global(h2),
   .dispatch-body :global(h3),
@@ -104,41 +104,41 @@ const blogPostingSchema = {
   .dispatch-body :global(ul),
   .dispatch-body :global(ol) {
     margin: 1em 0 1.5em 1.5em;
-    color: var(--ice-blue);
+    color: var(--text);
   }
   .dispatch-body :global(li) {
     margin-bottom: 0.5em;
   }
   .dispatch-body :global(blockquote) {
-    border-left: 3px solid var(--coyote-orange);
-    background: rgba(27, 58, 107, 0.15);
+    border-left: 3px solid var(--accent);
+    background: var(--tint);
     padding: 16px 20px;
     margin: 1.5em 0;
     font-style: italic;
-    color: var(--off-white);
+    color: var(--heading);
     border-radius: 0 4px 4px 0;
   }
   .dispatch-body :global(blockquote p:last-child) {
     margin-bottom: 0;
   }
   .dispatch-body :global(a) {
-    color: var(--coyote-orange);
+    color: var(--accent-text);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
   .dispatch-body :global(a:hover) {
-    color: var(--off-white);
+    color: var(--heading);
   }
   .dispatch-body :global(code) {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(74, 96, 128, 0.3);
+    background: var(--tint);
+    border: 1px solid var(--line);
     padding: 2px 6px;
     border-radius: 2px;
     font-size: 0.9em;
   }
   .dispatch-body :global(pre) {
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(74, 96, 128, 0.3);
+    background: var(--tint);
+    border: 1px solid var(--line);
     padding: 20px;
     border-radius: 4px;
     overflow-x: auto;
@@ -151,17 +151,17 @@ const blogPostingSchema = {
   }
   .dispatch-body :global(hr) {
     border: none;
-    border-top: 1px solid rgba(74, 96, 128, 0.3);
+    border-top: 1px solid var(--line);
     margin: 2.5em 0;
   }
   .dispatch-body :global(strong) {
-    color: var(--off-white);
+    color: var(--heading);
     font-weight: 600;
   }
   .dispatch-footer {
     margin-top: 64px;
     padding-top: 32px;
-    border-top: 1px solid rgba(74, 96, 128, 0.2);
+    border-top: 1px solid var(--line);
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
@@ -175,9 +175,9 @@ const blogPostingSchema = {
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--slate-grey);
+    color: var(--muted);
   }
   .dispatch-back a:hover {
-    color: var(--coyote-orange);
+    color: var(--accent-text);
   }
 </style>

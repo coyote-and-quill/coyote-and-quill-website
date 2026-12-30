@@ -35,14 +35,14 @@ coyote-and-quill-website/
 │   │   ├── index.astro         # /
 │   │   ├── about.astro         # /about
 │   │   ├── services.astro      # /services
-│   │   ├── tracewell.astro     # /tracewell
-│   │   ├── case-studies.astro  # /case-studies
+│   │   ├── _case-studies*      # Offline while checked against the offer (#63); /case-studies redirects
 │   │   └── contact.astro       # /contact (scoped form styles)
 │   └── styles/
 │       └── global.css          # All site styles, brand tokens at top
 ├── public/
 │   └── js/
 │       └── main.js             # Mobile nav, active link, form handler, scroll shadow
+├── vercel.json                 # Redirects for retired pages
 ├── astro.config.mjs            # Site URL only — keep minimal
 ├── tsconfig.json               # Extends astro/tsconfigs/strict
 └── package.json

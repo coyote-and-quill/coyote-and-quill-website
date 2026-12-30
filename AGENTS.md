@@ -6,7 +6,7 @@ Follows the C&Q agentic SDLC kit v1 (coyote-and-quill/skills templates/agentic-s
 
 ## What you are building
 
-The public marketing site for **Coyote & Quill LLC** at `coyoteandquill.com`. Six pages (home, about, services, tracewell, case-studies, contact). Hosted on Vercel.
+The public marketing site for **Coyote & Quill LLC** at `coyoteandquill.com`. Four main pages (home, about, services, contact) plus Field Notes and Dispatches. The case studies are offline while they are checked against the offer: their files sit under `src/pages/_case-studies`, and Astro skips names that start with an underscore. Hosted on Vercel.
 
 This site is **not** a product or platform — it is the firm's primary market-facing asset. Everything here is in service of credibility, conversion, and brand discipline.
 
@@ -64,14 +64,19 @@ Pulled from the Coyote & Quill business plan, Section 6. Do not deviate without 
 
 ### Palette (CSS custom properties in `src/styles/global.css`)
 
-| Token | Hex | Use |
-|---|---|---|
-| `--night-field` | `#1B1F28` | Background |
-| `--ttecg-blue` | `#1B3A6B` | Structure (headings, borders) |
-| `--slate-grey` | `#4A6080` | Secondary text, dividers |
-| `--ice-blue` | `#8AAAC8` | Primary body text on dark |
-| `--coyote-orange` | `#C4621A` | Accent — use sparingly |
-| `--off-white` | `#E8EDF2` | Headings on dark |
+The site is light since 30 Dec 2026 (Glen's decision, issue #63): white where people read, a TTECG-blue opening band, a dark footer. The brand hues did not change.
+
+| Brand hue | Hex |
+|---|---|
+| `--night-field` | `#1B1F28` |
+| `--ttecg-blue` | `#1B3A6B` |
+| `--ice-blue` | `#8AAAC8` |
+| `--coyote-orange` | `#D1742E` |
+| `--off-white` | `#E8EDF2` |
+
+Pages use the **role tokens**, never the hues: `--page`, `--surface`, `--tint`, `--heading`, `--text`, `--muted`, `--accent-text`, `--accent`, `--on-accent`, `--line`, `--field-line`. The two dark bands (`.page-hero`, `.site-footer`) change the role tokens inside themselves, so their contents recolor without extra rules.
+
+`--accent` is for fills and rules only. Orange text on a light background uses `--accent-text`, because the brand orange fails AA contrast there.
 
 ### Typography
 - **Display** (`--font-display`): Italic serif (Georgia stack) — titles, hero, logo wordmark
@@ -90,7 +95,7 @@ If you write or rewrite copy, it must read like someone who has been in the figh
 ## Conventions
 
 - **Internal links use clean URLs** (`/about`, not `/about.html`). Astro file-based routing handles the rest.
-- **No hardcoded color values** in pages — always reference the CSS custom properties.
+- **No hardcoded color values** in pages — always reference the role tokens in `global.css`.
 - **Inline `style="..."`** is acceptable for one-off layout tweaks; promote to `global.css` if reused 2+ times.
 - **Page-specific styles** go in a scoped `<style>` block at the bottom of the page's `.astro` file (see `contact.astro` for example).
 - **Pages should not import other pages** — shared chrome lives in `BaseLayout.astro`.
